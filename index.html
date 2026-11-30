@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOMONI-1 SPACE 4D — Маркази Кайҳонӣ ва Моҳвораии Тоҷикистон</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HUD Top Navigation -->
+    <header class="space-hud-bar">
+        <div class="space-brand">
+            <span class="orbit-pulse"></span>
+            <span>SOMONI<b>-1</b> SPACE</span>
+            <span class="mission-badge">ORBITAL 4D</span>
+        </div>
+
+        <nav class="space-nav-links">
+            <a href="#orbital-4d-cinema">4D Разбори Моҳвора</a>
+            <a href="#mission-control">Пульти Парвоз</a>
+            <a href="#satellite-fleet">Флоти Кайҳонӣ</a>
+        </nav>
+
+        <div class="telemetry-pill">
+            <i class="fas fa-satellite-dish"></i> МАДОР: <b id="orbitAltHud">540 КМ БОЛОИ ДУШАНБЕ</b>
+        </div>
+    </header>
+
+    <!-- БАХШИ 1: 4D CINEMA SCROLLYTELLING — МОҲВОРАИ SOMONI-1 ВА ЗАМИН -->
+    <section id="orbital-4d-cinema" class="orbital-cinema-wrapper">
+        <div class="sticky-space-camera">
+            <canvas id="space4DCanvas"></canvas>
+
+            <!-- Нишондиҳандаҳои зиндаи телеметрия -->
+            <div class="space-telemetry-grid">
+                <div class="st-card">
+                    <span>ҚИСМИ ФАЪОЛИ МОҲВОРА:</span>
+                    <b id="satPartHud">Моҳвораи пурраи SOMONI-1</b>
+                </div>
+                <div class="st-card">
+                    <span>СУРЪАТИ МАДОРӢ:</span>
+                    <b id="satSpeedHud">27,600 КМ/СОАТ (7.66 КМ/С)</b>
+                </div>
+                <div class="st-card">
+                    <span>РАЗБОРИ 4D БО МУШАК:</span>
+                    <b id="satExplodeHud">0%</b>
+                </div>
+            </div>
+
+            <div class="space-scroll-tip">
+                <i class="fas fa-mouse"></i> Бо муш моҳвораро 360° гардонед ва ба поён скролл кунед, то 10 қисми дохилиаш кушода шавад ↓
+            </div>
+        </div>
+
+        <!-- Қадамҳои скролл -->
+        <div class="orbital-story-steps">
+            <div class="o-step">
+                <span class="o-num">ҚАДАМИ 01 • МАДОРИ ЗАМИН</span>
+                <h2>Моҳвораи Миллии SOMONI-1 дар Фазои 4D</h2>
+                <p>Моҳвора дар баландии 540 километр болои Тоҷикистон ҳаракат мекунад. Ҳамин ки бо мушак ба поён скролл мекунед, болҳои офтобӣ ва корпуси титанӣ ба ҳаракат медароянд.</p>
+            </div>
+            <div class="o-step">
+                <span class="o-num">ҚАДАМИ 02 • ПАНЕЛҲОИ ОФТОБИИ ГАЛЛИЙ-АРСЕНИД</span>
+                <h2>8 Боли Офтобии 18-Метра бо Самаранокии 34%</h2>
+                <p>Ҳангоми скролл панелҳои тиллоӣ ба ду тараф васеъ мешаванд. Онҳо дар фазои кайҳон 24 киловатт нерӯи барқи бефосила тавлид мекунанд.</p>
+            </div>
+            <div class="o-step">
+                <span class="o-num">ҚАДАМИ 03 • КАМЕРАИ 16K-И ЗАМИНШИНОСӢ</span>
+                <h2>Назорати Пиряхҳои Помир ва Обанборҳо</h2>
+                <p>Телескопи оптикии дохилӣ ҳар як метри пиряхи Федченко, кӯли Сарез ва заминҳои кишоварзии Тоҷикистонро бо дақиқии 15 сантиметр акс мегирад.</p>
+            </div>
+            <div class="o-step">
+                <span class="o-num">ҚАДАМИ 04 • ЯДРОИ АТОМӢ ВА АНТЕНАИ ЛАЗЕРӢ</span>
+                <h2>Алоқаи Квантии Бефосила бо Душанбе</h2>
+                <p>Дар 100% разбор шумо ядрои энергетикӣ, гироскопҳои устуворкунанда ва антеннаи лазерии баландсуръатро мебинед. Дар поён худатон моҳвораро идора кунед!</p>
+            </div>
+        </div>
+    </section>
+    <!-- БАХШИ 2: ПУЛТИ ИДОРАКУНИИ МАРКАЗИ КАЙҲОНӢ (MISSION CONTROL) -->
+    <section id="mission-control" class="control-room-section">
+        <div class="control-room-panel">
+            <div class="cr-head">
+                <span>МАРКАЗИ ИДОРАКУНИИ ПАРВОЗ • ДУШАНБЕ</span>
+                <h2>ПУЛТИ ЗИНДАИ МОҲВОРАИ SOMONI-1</h2>
+                <p>Бо тугмаҳои зер лазери сканкунии кӯҳҳои Тоҷикистонро фаъол кунед, шафақи қутбиро бинед ва моҳвораро кушоед:</p>
+            </div>
+
+            <div class="cr-grid">
+                <div class="cr-live-screen">
+                    <canvas id="radarMapCanvas"></canvas>
+                    <div class="radar-scan-overlay">
+                        <span>СКАНКУНИИ МИНТАҚА: <b id="scanRegionName">ВОДИИ ҲИСОР ВА ДУШАНБЕ</b></span>
+                        <span>ҲАРОРАТИ ФАЗО: <b>-145°C / +110°C</b></span>
+                    </div>
+                </div>
+
+                <div class="cr-buttons-panel">
+                    <div class="cr-slider-box">
+                        <label>Суръати гардиши моҳвора: <b id="orbitSpeedLabel">1.0x (Муқаррарӣ)</b></label>
+                        <input type="range" id="orbitSpeedSlider" min="0" max="5" step="0.5" value="1" oninput="updateOrbitSpeed(this.value)">
+                    </div>
+
+                    <div class="cr-actions">
+                        <button class="btn-space-gold" onclick="fireLaserScan()">
+                            <i class="fas fa-crosshairs"></i> ФАЪОЛ КАРДАНИ ЛАЗЕРИ СКАНКУНӢ
+                        </button>
+                        <button class="btn-space-cyan" onclick="toggleAuroraWave()">
+                            <i class="fas fa-wave-square"></i> ШАФАҚИ ҚУТБӢ (AURORA)
+                        </button>
+                        <button class="btn-space-pink" onclick="switchTargetRegion()">
+                            <i class="fas fa-map-marked-alt"></i> ИВАЗИ МИНТАҚАИ ТОҶИКИСТОН
+                        </button>
+                    </div>
+
+                    <div class="cr-live-data">
+                        <div class="data-row"><span>Захираи оби пиряхҳо:</span><b id="glacierData">98.4% (Устувор)</b></div>
+                        <div class="data-row"><span>Сатҳи обанбори Норак:</span><b id="nurekData">910.5 метр (Пурра)</b></div>
+                        <div class="data-row"><span>Сигнали интернети моҳвораӣ:</span><b id="netData">10.4 Гбит/сония</b></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- БАХШИ 3: ФЛОТИ 6 МОҲВОРА ВА КИШТИҲОИ КАЙҲОНӢ (БО УТОҚИ 4D) -->
+    <section id="satellite-fleet" class="fleet-section">
+        <div class="cr-head">
+            <span>БАРНОМАИ КАЙҲОНИИ 2026–2050</span>
+            <h2>МОҲВОРАҲО ВА ДАСТГОҲҲОИ КАЙҲОНӢ (4D INSPECTOR)</h2>
+        </div>
+        <div class="fleet-grid" id="satelliteFleetGrid"></div>
+    </section>
+
+    <!-- УТОҚИ 4D БАРОИ ҲАР ЯК МОҲВОРА (MODAL) -->
+    <div id="sat4DModal" class="modal">
+        <div class="modal-card">
+            <button class="close-modal" onclick="closeSatModal()">&times;</button>
+            <div class="modal-split">
+                <div class="modal-left">
+                    <canvas id="modalSatCanvas"></canvas>
+                    <div class="m-slider">
+                        <label>Разбори 4D-и ин моҳвора (Scroll / Slider): <b id="modalSatPct">60%</b></label>
+                        <input type="range" id="modalSatSlider" min="0" max="100" value="60" oninput="setModalSatExp(this.value)">
+                    </div>
+                </div>
+                <div id="modalSatSpecs"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="space-footer">
+        <p>© 2026 TAJIK SPACE & SATELLITE COMMAND 4D — Душанбе, Тоҷикистон. Илм ва технологияи оянда.</p>
+    </footer>
+    
+
+    <script src="script.js"></script>
+</body>
+</html>
